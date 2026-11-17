@@ -1,22 +1,27 @@
+
 version: 2
 
 updates:
-  # Java Maven dependencies
+  # Java Maven Dependencies
   - package-ecosystem: "maven"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
       time: "09:00"
-      timezone: "Asia/Taipei"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "security"
 
-  # GitHub Actions dependencies
+  # GitHub Actions Dependencies
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
       time: "09:00"
-      timezone: "Asia/Taipei"
     open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "ci"
