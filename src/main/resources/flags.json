@@ -1,4 +1,4 @@
 {
-  "aiProductDescription": true,
-  "personalizedRecommendations": false
+  "aiProductDescription": false,
+  "personalizedRecommendations": true
 }
