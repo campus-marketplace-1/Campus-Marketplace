@@ -7,16 +7,30 @@ public class FeatureToggleTest {
 
     @Test
     void testAIProductDescription() {
-        assertDoesNotThrow(() -> {
-            FeatureToggle.isEnabled("aiProductDescription");
-        });
+        assertDoesNotThrow(() ->
+            FeatureToggle.isEnabled("aiProductDescription")
+        );
     }
 
     @Test
     void testPersonalizedRecommendations() {
-        assertDoesNotThrow(() -> {
-            FeatureToggle.isEnabled("personalizedRecommendations");
-        });
+        assertDoesNotThrow(() ->
+            FeatureToggle.isEnabled("personalizedRecommendations")
+        );
+    }
+
+    @Test
+    void testFeatureEnabled() {
+        assertTrue(
+            FeatureToggle.isFeatureVisible(true)
+        );
+    }
+
+    @Test
+    void testFeatureDisabled() {
+        assertFalse(
+            FeatureToggle.isFeatureVisible(false)
+        );
     }
 
     @Test
