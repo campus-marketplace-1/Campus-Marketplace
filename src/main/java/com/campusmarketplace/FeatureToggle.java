@@ -1,4 +1,3 @@
-
 package com.campusmarketplace;
 
 import java.io.IOException;
@@ -8,6 +7,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class FeatureToggle {
+    
+    public static boolean isFeatureVisible(boolean enabled) {
+        return enabled;
+    }
 
     public static boolean isEnabled(String featureName) {
         try (InputStream input = FeatureToggle.class
