@@ -1,0 +1,50 @@
+name: Feature Toggle Demo
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/experiment-demo
+
+jobs:
+  feature-demo:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        include:
+          - state: State A
+            ai: "true"
+            recommendation: "false"
+
+          - state: State B
+            ai: "false"
+            recommendation: "true"
+
+    name: ${{ matrix.state }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Configure feature flags
+        run: |
+          cat > src/main/resources/flags.json <<EOF
+          {
+            "aiProductDescription": ${{ matrix.ai }},
+            "personalizedRecommendations": ${{ matrix.recommendation }}
+          }
+          EOF
+          cat src/main/resources/flags.json
+
+      - name: Compile application
+        run: mvn -B clean compile
+
+      - name: Run feature demonstration
+        run: java -cp target/classes com.campusmarketplace.App
