@@ -3,6 +3,17 @@
 A campus second-hand marketplace platform with secure authentication, product management, AI-powered product descriptions, and personalized recommendations.
 
 ## Features under experiment (behind feature toggles)
+## Feature toggles
+Both experimental features are controlled by flags in `flags.json` (added in issue #13). Each flag is a plain boolean: `true` turns the feature ON and `false` turns it OFF (this is also the kill switch). No application code has to change.
+
+```json
+{
+  "aiProductDescription": true,
+  "personalizedRecommendations": false
+}
+```
+
+To test both states, change a flag in `flags.json`, run the application again and read the console output, which shows whether each feature is ON or OFF.
 - **AI Product Description Generator** – helps sellers create listings faster.
 - **Personalized Product Recommendation** – suggests products from browsing history and favorite categories.
 
