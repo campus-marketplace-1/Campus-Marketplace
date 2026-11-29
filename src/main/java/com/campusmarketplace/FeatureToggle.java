@@ -1,3 +1,4 @@
+
 package com.campusmarketplace;
 
 import java.io.IOException;
@@ -7,7 +8,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class FeatureToggle {
-    
+
+    private static final Pattern FLAG_PATTERN =
+        Pattern.compile("\"([^\"]+)\"\\s*:\\s*(true|false)");
+
     public static boolean isFeatureVisible(boolean enabled) {
         return enabled;
     }
@@ -19,7 +23,8 @@ public class FeatureToggle {
 
             if (input == null) {
                 throw new IllegalStateException(
-                    "flags.json not found");
+                    "flags.json not found"
+                );
             }
 
             String json = new String(
@@ -27,27 +32,26 @@ public class FeatureToggle {
                 StandardCharsets.UTF_8
             );
 
-            Pattern pattern = Pattern.compile(
-                "\"(aiProductDescription|personalizedRecommendations)\""
-                + "\\s*:\\s*(true|false)"
-            );
-
-            Matcher matcher = pattern.matcher(json);
-
-            while (matcher.find()) {
-                if (matcher.group(1).equals(featureName)) {
-                    return Boolean.parseBoolean(matcher.group(2));
-                }
-            }
-
-            throw new IllegalArgumentException(
-                "Unknown or missing feature: " + featureName
-            );
+            return parseFlag(json, featureName);
 
         } catch (IOException e) {
             throw new IllegalStateException(
                 "Cannot read flags.json", e
             );
         }
+    }
+
+    static boolean parseFlag(String json, String featureName) {
+        Matcher matcher = FLAG_PATTERN.matcher(json);
+
+        while (matcher.find()) {
+            if (matcher.group(1).equals(featureName)) {
+                return Boolean.parseBoolean(matcher.group(2));
+            }
+        }
+
+        throw new IllegalArgumentException(
+            "Unknown or missing feature: " + featureName
+        );
     }
 }
