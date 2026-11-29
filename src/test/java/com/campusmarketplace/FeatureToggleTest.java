@@ -71,14 +71,14 @@ public class FeatureToggleTest {
 
     @Test
     void testAIProductDescription() {
-        assertDoesNotThrow(() ->
+        assertFalse(
             FeatureToggle.isEnabled("aiProductDescription")
         );
     }
-
+    
     @Test
     void testPersonalizedRecommendations() {
-        assertDoesNotThrow(() ->
+        assertTrue(
             FeatureToggle.isEnabled("personalizedRecommendations")
         );
     }
