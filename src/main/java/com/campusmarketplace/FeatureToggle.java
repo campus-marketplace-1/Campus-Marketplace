@@ -11,7 +11,10 @@ public class FeatureToggle {
 
     private static final Pattern FLAG_PATTERN =
         Pattern.compile("\"([^\"]+)\"\\s*:\\s*(true|false)");
-
+    /**
+     * Returns the visibility state of a feature.
+     * Retained for compatibility with the existing API.
+     */
     public static boolean isFeatureVisible(boolean enabled) {
         return enabled;
     }
@@ -40,7 +43,15 @@ public class FeatureToggle {
             );
         }
     }
-
+    /**
+     * Parses a feature flag from a flat JSON configuration.
+     *
+     * Limitations:
+     * - Only flat boolean flag configurations are supported.
+     * - Nested objects are not handled correctly.
+     * - Duplicate keys return the first matching value.
+     * - Full JSON syntax validation is not performed.
+     */
     static boolean parseFlag(String json, String featureName) {
         Matcher matcher = FLAG_PATTERN.matcher(json);
 
