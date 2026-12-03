@@ -12,8 +12,8 @@ Length: about 5 minutes. Presenters and timing can change after the team check-i
 | Part | Time | Presenter |
 |------|------|-----------|
 | 1. Problem and project overview | 0:45 | 孫志綸 (PM) |
-| 2. App demo: items, roles, feature toggles | 2:00 | 林冠瑜 / 林柏諺 |
-| 3. Workflow and security demo | 1:45 | 孫志綸 |
+| 2. App demo: items, roles, feature toggles | 2:00 | 林柏諺 |
+| 3. Workflow and security demo | 1:45 | 林冠瑜 |
 | 4. What we learned and wrap-up | 0:30 | all |
 
 ## Demo steps
