@@ -37,3 +37,12 @@ Requirements: Java 21 and Maven.
 5. After one approval and a passing CI check, merge the pull request.
 
 Direct pushes to `main` are blocked. Never commit passwords, tokens or API keys.
+
+## Continuous Integration (CI)
+
+Every pull request runs the **Maven CI** workflow (`.github/workflows/maven-ci.yml`) with Java 21 and `mvn -B clean verify`.
+
+- The check `Maven CI / build` is required: a pull request cannot be merged if it fails.
+- After each run, the JUnit (Surefire) test report is uploaded as an artifact named `surefire-test-report`. To download it, open the workflow run and look under **Artifacts** on the Summary page.
+- The report is uploaded even when a test fails, so the cause can be checked after the run.
+- We checked this on purpose: a test changed to fail turned the check red and blocked the merge (see issue #18).
