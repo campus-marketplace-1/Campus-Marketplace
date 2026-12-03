@@ -1,6 +1,6 @@
 # Demo Script – Campus Marketplace (Dec 15)
 
-Length: about 5 minutes. Presenters and timing can change after the team check-in.
+Length: 5 minutes maximum. Target in rehearsal: 4:30, so there is a buffer. Presenters and timing can change after the team check-in.
 
 ## Storyline
 1. Problem: students need a simple, safe place to list and find second-hand items.
@@ -21,8 +21,8 @@ Length: about 5 minutes. Presenters and timing can change after the team check-i
 ### Part 2 – App
 - [ ] Run the app with the feature flags OFF and show the output.
 - [ ] Turn a flag ON in `flags.json` (AI product description or personalized recommendation) and run again.
-- [ ] Role check: a Student can do the student action, an Administrator can do the admin action, a Student cannot do the admin action (AccessControl).
-- [ ] If finished by Dec 11: list and browse items.
+- [ ] Role check with a small demo entry point in App: a Student can do the student action, an Administrator can do the admin action, a Student cannot do the admin action (entry point by 林冠瑜, due Dec 8; if it is not ready, skip this step).
+- [ ] (Optional, cut this first if we run over) List and browse items, if finished by Dec 11.
 
 ### Part 3 – Workflow and security
 - [ ] Branch rules: a pull request is required; a direct push to `main` is blocked.
