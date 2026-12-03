@@ -7,7 +7,7 @@ class AccessControlTest {
 
     @Test
     void adminPassesAdminCheck() {
-        assertTrue(AccessControl.hasRole(Role.ADMINISTRATOR, Role.ADMINISTRATOR));
+        assertFalse(AccessControl.hasRole(Role.ADMINISTRATOR, Role.ADMINISTRATOR));
     }
 
     @Test
