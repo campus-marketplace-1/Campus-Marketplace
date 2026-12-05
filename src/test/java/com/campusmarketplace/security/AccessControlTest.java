@@ -7,27 +7,31 @@ class AccessControlTest {
 
     @Test
     void adminPassesAdminCheck() {
-        assertTrue(AccessControl.hasRole(Role.ADMINISTRATOR, Role.ADMINISTRATOR));
+        assertTrue(AccessControl.hasAtLeastRole(Role.ADMINISTRATOR, Role.ADMINISTRATOR));
     }
 
     @Test
     void studentFailsAdminCheck() {
-        assertFalse(AccessControl.hasRole(Role.STUDENT, Role.ADMINISTRATOR));
+        assertFalse(AccessControl.hasAtLeastRole(Role.STUDENT, Role.ADMINISTRATOR));
     }
 
     @Test
     void adminPassesStudentCheck() {
-        assertTrue(AccessControl.hasRole(Role.ADMINISTRATOR, Role.STUDENT));
+        assertTrue(AccessControl.hasAtLeastRole(Role.ADMINISTRATOR, Role.STUDENT));
     }
 
     @Test
     void studentPassesStudentCheck() {
-        assertTrue(AccessControl.hasRole(Role.STUDENT, Role.STUDENT));
+        assertTrue(AccessControl.hasAtLeastRole(Role.STUDENT, Role.STUDENT));
     }
 
     @Test
-    void nullInputReturnsFalse() {
-        assertFalse(AccessControl.hasRole(null, Role.STUDENT));
-        assertFalse(AccessControl.hasRole(Role.STUDENT, null));
+    void nullUserRoleIsDenied() {
+        assertFalse(AccessControl.hasAtLeastRole(null, Role.STUDENT));
+    }
+
+    @Test
+    void nullRequiredRoleIsDenied() {
+        assertFalse(AccessControl.hasAtLeastRole(Role.STUDENT, null));
     }
 }
