@@ -42,4 +42,31 @@ class ItemServiceTest {
         assertThrows(UnsupportedOperationException.class,
                 () -> service.browse().clear());
     }
+
+    @Test
+    void blankSellerIdIsRejected() {
+        ItemService service = new ItemService();
+        assertThrows(IllegalArgumentException.class,
+                () -> service.post("Lamp", "desc", 100, " "));
+    }
+    
+    @Test
+    void zeroPriceIsAllowedForFreeItems() {
+        ItemService service = new ItemService();
+        assertEquals(0, service.post("Free books", "", 0, "s001").priceNtd());
+    }
+    
+    @Test
+    void nullDescriptionIsStoredAsEmpty() {
+        ItemService service = new ItemService();
+        assertEquals("", service.post("Lamp", null, 100, "s001").description());
+    }
+    
+    @Test
+    void rejectedPostDoesNotConsumeAnId() {
+        ItemService service = new ItemService();
+        assertThrows(IllegalArgumentException.class,
+                () -> service.post(" ", "desc", 100, "s001"));
+        assertEquals(1, service.post("Lamp", "desc", 100, "s001").id());
+    }
 }
