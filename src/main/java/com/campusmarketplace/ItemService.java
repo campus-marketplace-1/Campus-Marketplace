@@ -10,9 +10,10 @@ public class ItemService {
 
     /** Lists a new item and returns it with its generated id. */
     public Item post(String title, String description, int priceNtd, String sellerId) {
-        Item item = new Item(nextId++, title, description, priceNtd, sellerId);
-        items.add(item);
-        return item;
+    Item item = new Item(nextId, title, description, priceNtd, sellerId);
+    nextId++;
+    items.add(item);
+    return item;
     }
 
     /** Returns a read-only snapshot of all listed items. */
