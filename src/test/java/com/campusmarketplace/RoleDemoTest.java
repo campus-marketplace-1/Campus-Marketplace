@@ -8,22 +8,25 @@ class RoleDemoTest {
 
     @Test
     void studentCanDoStudentAction() {
-        assertTrue(RoleDemo.studentAction(Role.STUDENT).startsWith("OK"));
+        assertEquals("OK: item list shown", RoleDemo.studentAction(Role.STUDENT));
     }
 
     @Test
     void adminCanDoAdminAction() {
-        assertTrue(RoleDemo.adminAction(Role.ADMINISTRATOR).startsWith("OK"));
+        assertEquals("OK: item removed", RoleDemo.adminAction(Role.ADMINISTRATOR));
     }
 
     @Test
     void studentCannotDoAdminAction() {
-        assertTrue(RoleDemo.adminAction(Role.STUDENT).startsWith("DENIED"));
+        assertEquals("DENIED: admin action requires ADMINISTRATOR",
+                RoleDemo.adminAction(Role.STUDENT));
     }
 
     @Test
     void nullRoleIsDeniedForBothActions() {
-        assertTrue(RoleDemo.studentAction(null).startsWith("DENIED"));
-        assertTrue(RoleDemo.adminAction(null).startsWith("DENIED"));
+        assertEquals("DENIED: student action requires STUDENT or higher",
+                RoleDemo.studentAction(null));
+        assertEquals("DENIED: admin action requires ADMINISTRATOR",
+                RoleDemo.adminAction(null));
     }
 }
