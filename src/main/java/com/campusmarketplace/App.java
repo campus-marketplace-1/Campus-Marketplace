@@ -34,5 +34,7 @@ public class App {
         } else {
             System.out.println("[OFF] Personalized Recommendations");
         }
+        // Role check demo (AccessControl)
+        RoleDemo.run();
     }
 }
