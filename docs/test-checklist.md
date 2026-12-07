@@ -70,3 +70,59 @@ Solution:
 - Recommendations use keyword matching.
 - No external AI API or machine learning model is required.
 - Recommendations do not yet use actual browsing history.
+
+## 7. Manual Core Function Testing
+
+First, compile the application:
+
+```bash
+mvn clean compile
+```
+
+### TC05 - Item Posting
+
+Run `jshell --class-path target/classes` and enter:
+
+```java
+import com.campusmarketplace.*;
+var service = new ItemService();
+service.post("Java Textbook", "Good condition.", 300, "student01");
+```
+
+Expected: An item is created with the correct product information.
+
+### TC06 - Item Browsing
+
+Continue in the same JShell session:
+
+```java
+service.post("Notebook", "Useful for study.", 80, "student02");
+service.browse();
+```
+
+Expected: Both posted items appear in the list.
+
+### TC07 - Student Permission
+
+Run the main application:
+
+```bash
+java -cp target/classes com.campusmarketplace.App
+```
+
+Expected: Student action returns `OK: item list shown`.
+
+### TC08 - Administrator Permission
+
+Check the administrator action in the application output.
+
+Expected: `OK: item removed`.
+
+### TC09 - Unauthorized Access
+
+Check the student attempting an administrator action.
+
+Expected: `DENIED: admin action requires ADMINISTRATOR`.
+
+Note: RoleDemo demonstrates access control.
+It does not perform actual item deletion.
